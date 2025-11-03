@@ -1,0 +1,142 @@
+let monster;
+let hat; 
+let num = 1;
+let monsteramount=[];
+let shaw;
+
+function preload(){
+  shaw = loadSound("shaw.mp3")
+}
+class myObject {
+  constructor(){
+    this.x = 0; 
+    this.y = 0;
+    this.objHeight = 50;
+    this.objWidth = 50;
+    this.objSColor = color(255,255,255);
+    this.angle = 180;
+    this.aV = 0.1;  
+  }
+
+  setOrgin () {
+    this.angleOrigin = this.angle;
+  }
+
+  head(){
+    stroke(0)
+    strokeWeight(5)
+    fill(this.objSColor)
+    ellipse(0,-125,this.objWidth+50,this.objHeight+100)
+  }
+
+  horns (){
+    stroke(220)
+    strokeWeight(1)
+    fill(220)
+    ellipse(0,-165,this.objWidth+15,this.objHeight+45)
+  }  
+
+  eyes(){
+    fill(0)
+    ellipse(25,-90,this.objWidth-30,this.objHeight-15,30)
+    ellipse(-25,-90,this.objWidth-30,this.objHeight-15,30)
+  }
+
+  cloak(){
+    fill(255,0,0)
+    ellipse(2,-40,100,45)
+    stroke(0)
+    strokeWeight(5)
+    fill(255,0,0)
+    triangle(-100,160,-5,-55,100,155)
+  }
+
+  legs (){
+    rect(-40,120,this.objWidth-45,this.objHeight+40,20)
+    rect(30,120,this.objWidth-45,this.objHeight+40,20)
+  }
+  arm (){
+    strokeWeight(5)
+    fill(0)
+    rotate()
+    rect(-40,-0,this.objWidth-40,this.objHeight+90,30)
+  }
+
+  update(){
+    
+  }
+
+  show (){
+    translate(this.x, this.y)
+    this.head();
+    this.horns();
+    this.cloak();
+    this.eyes();
+    this.legs();   
+    
+  }
+
+  move(){
+    push();
+    translate(-40,0)
+    rotate(this.angle);
+    this.arm();
+    frameRate(120);
+    strokeWeight(2);
+    fill(255);
+    translate(20,10)
+    rotate(this.angle);
+    triangle(-90, 200, -100, -50, -80, -50);
+    fill(255);
+    strokeWeight(5);
+    ellipse(-85, -190, 15, 15);
+    stroke(0);
+    strokeWeight(4);
+    line(-85, -50, -85, -180);  
+    pop();
+    this.angle = this.angle + this.aV; 
+    
+    if (this.angle >= this.angleOrigin + 1.5){
+      this.aV = -Math.abs(this.aV);
+    }
+    
+    if (this.angle <= this.angleOrigin) {
+      this.aV =  Math.abs(this.aV);
+    }
+  }
+}
+
+function setup() {
+  createCanvas(4000, 4000);
+  monster = monster + num;
+  monster = new myObject();
+  monster.x = 100;
+  monster.y = 100;
+  monsteramount.push(monster);
+  num++;
+  monster.setOrgin();
+}
+
+function draw() {
+  background(220);
+  for (let i = 0; i < monsteramount.length; i++){
+    push();
+    monsteramount[i].show();
+    monsteramount[i].move();
+    pop();
+  }
+}
+
+function mouseClicked(){
+  let xClick= mouseX;
+  let yClick = mouseY;
+  console.log(xClick,yClick);
+  monster = monster + num;
+  monster = new myObject();
+  monster.x = mouseX;
+  monster.y = mouseY;
+  monster.setOrgin();
+  monsteramount.push(monster);
+  num++;
+  shaw.play()
+}
